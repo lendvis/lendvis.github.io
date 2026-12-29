@@ -1,9 +1,46 @@
+import { useEffect, useRef } from 'react'
+
 /**
  * Крупные иконки направлений. Рисованные, а не из набора: тонкая линия,
  * одна геометрия на все шесть — чтобы читались как одна семья, а не как чужие значки.
  */
+/** Линии иконки прочерчиваются, когда она входит в кадр, один раз. */
+function useDraw() {
+  const ref = useRef<SVGSVGElement>(null)
+  useEffect(() => {
+    const svg = ref.current
+    if (!svg || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const parts = [...svg.querySelectorAll<SVGGeometryElement>('path,rect,circle,line,ellipse')]
+    const anims = parts.map((el, i) => {
+      el.setAttribute('pathLength', '1')
+      const a = el.animate(
+        [
+          { strokeDasharray: '1 1.1', strokeDashoffset: 1.05 },
+          { strokeDasharray: '1 1.1', strokeDashoffset: 0 },
+        ],
+        { duration: 900, delay: Math.min(i * 90, 450), easing: 'cubic-bezier(.6,0,.1,1)', fill: 'backwards' },
+      )
+      a.pause()
+      return a
+    })
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return
+      anims.forEach((a) => a.play())
+      io.disconnect()
+    }, { threshold: 0.4 })
+    io.observe(svg)
+    return () => {
+      io.disconnect()
+      anims.forEach((a) => a.cancel())
+    }
+  }, [])
+  return ref
+}
+
 export function DirectionIcon({ n, className = '' }: { n: string; className?: string }) {
+  const ref = useDraw()
   const common = {
+    ref,
     viewBox: '0 0 48 48',
     fill: 'none',
     stroke: 'currentColor',

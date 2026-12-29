@@ -22,7 +22,7 @@ export function ServiceList() {
               <h2 className="text-[clamp(1.3rem,2.6vw,1.7rem)] leading-tight font-light tracking-[-0.02em]">
                 {s.name}
               </h2>
-              <p className="mt-3 font-serif text-[19px] leading-snug font-light text-soft italic">{s.tagline}</p>
+              <p className="mt-3 font-serif text-[19px] leading-snug text-soft">{s.tagline}</p>
               <p className="mt-6 max-w-[64ch] text-body text-soft">{s.text}</p>
               <ul className="mt-5 space-y-2">
                 {s.bullets.map((b) => (

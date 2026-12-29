@@ -1,24 +1,55 @@
 @import 'tailwindcss';
 
+@font-face {
+  font-family: 'Medeo Serif';
+  src: url('/fonts/MedeoSerif.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Medeo Sans';
+  src: url('/fonts/MedeoSans.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Medeo Mono';
+  src: url('/fonts/MedeoMono.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Piazzolla';
+  src: url('/fonts/piazzolla-cyrillic-800-normal.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+  unicode-range: U+0400-045F;
+}
+@font-face {
+  font-family: 'Piazzolla';
+  src: url('/fonts/piazzolla-latin-800-normal.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+  unicode-range: U+0000-00FF;
+}
+
 @theme {
   /* Кинематографичная база: почти чёрный, свет и минимум цвета */
-  --color-ground: #050507;
-  --color-panel: #0a0b0d;
-  --color-raised: #111318;
+  --color-ground: #101513;
+  --color-panel: #151b18;
+  --color-raised: #1a211e;
   --color-line: rgba(255, 255, 255, 0.09);
-  --color-fg: #ffffff;
-  --color-soft: rgba(255, 255, 255, 0.62);
-  --color-faint: rgba(255, 255, 255, 0.56);
+  --color-fg: #e7e9e3;
+  --color-soft: #a9b3ac;
+  --color-faint: #929d96;
   --color-sand: #d8b384;
   --color-cold: #96afd7;
 
-  --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
-  /* Кириллица своими гарнитурами: Onest и PT Serif рисовались под неё,
-     а не адаптировались из латиницы — поэтому наклон и пропорции честные */
-  --font-ui-ru: 'Onest', system-ui, sans-serif;
-  --font-serif-ru: 'PT Serif', Georgia, serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Medeo (OFL): антиква в заголовках, гротеск в тексте, моно в мелких метках.
+     Один набор на оба языка, файлы свои, public/fonts */
+  --font-ui: 'Medeo Sans', 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Medeo Serif', Georgia, serif;
+  --font-mono: 'Medeo Mono', ui-monospace, Menlo, monospace;
 
   /* Шкала: у каждой роли ровно один кегль, иначе разнобой в полпикселя читается как небрежность */
   --text-micro: 10px;
@@ -37,20 +68,12 @@ html {
   color-scheme: dark;
 }
 
-html[lang='ru'] body {
-  font-family: var(--font-ui-ru);
-}
-
-html[lang='ru'] .font-serif {
-  font-family: var(--font-serif-ru);
-}
-
 body {
   margin: 0;
   background: var(--color-ground);
   color: var(--color-fg);
   font-family: var(--font-ui);
-  font-weight: 300;
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -101,14 +124,23 @@ body {
    его назначает место, где имя стоит. */
 @layer components {
   .wordmark {
-    font-family: 'Piazzolla', 'Onest', Georgia, serif;
+    font-family: 'Piazzolla', Georgia, serif;
     font-weight: 800;
+  }
+}
+
+/* У Medeo Serif одно начертание: лёгкие веса ему не нужны, а подделывать жирный нельзя */
+@layer base {
+  h1,
+  h2 {
+    font-family: var(--font-serif);
+    font-synthesis: none;
   }
 }
 
 ::selection {
   background: rgba(255, 255, 255, 0.9);
-  color: #050507;
+  color: #101513;
 }
 
 /* На Windows системная полоса светло-серая и разрезает тёмный кадр пополам */

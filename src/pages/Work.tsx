@@ -5,6 +5,8 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useLang } from '../lib/i18n'
 import { projects } from '../data'
+import { sites } from '../sites'
+import { SiteReels } from '../components/SiteReel'
 
 export default function Work() {
   const { t, lang } = useLang()
@@ -41,6 +43,10 @@ export default function Work() {
         </p>
       </Reveal>
 
+      <div className="mb-24">
+        <SiteReels sites={sites} full headingLevel={2} />
+      </div>
+
       <div className="space-y-24">
         {projects.map((p) => (
           <WorkCard key={p.n} project={p} headingLevel={2} />
@@ -51,7 +57,7 @@ export default function Work() {
         <Reveal>
           <h2 className="text-[clamp(1.4rem,3vw,2rem)] font-extralight tracking-[-0.03em]">
             {lang === 'ru' ? 'Под' : 'Under'}
-            <span className="font-serif text-[1.08em] font-light italic tracking-normal">&nbsp;NDA</span>
+            <span className="text-sand">&nbsp;NDA</span>
           </h2>
         </Reveal>
         <Reveal delay={0.08}>

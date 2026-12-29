@@ -6,6 +6,8 @@ import { Numbers } from '../sections/Numbers'
 import { ScrollLit } from '../components/ScrollLit'
 import { useLang } from '../lib/i18n'
 import { projects } from '../data'
+import { sites } from '../sites'
+import { SiteReels } from '../components/SiteReel'
 
 const wrap = 'mx-auto max-w-[1180px] px-5 sm:px-8'
 /* Разделы идут плотно: воздух между ними Олег просил убрать. */
@@ -50,6 +52,12 @@ export default function Home() {
           className="max-w-[24ch] text-[clamp(1.9rem,5vw,3.6rem)] leading-[1.12] font-extralight tracking-[-0.035em] text-fg"
         />
         <More to={path('/about')}>{t.nav.about}</More>
+      </section>
+
+      {/* 3D-сайты: самое зрелищное, что есть у студии, поэтому стоят первыми */}
+      <section className={`${wrap} ${gap} pt-16 sm:pt-20`}>
+        <SectionHead title={t.home.sites.title} accent={t.home.sites.titleAccent} lead={t.home.sites.lead} />
+        <SiteReels sites={sites} />
       </section>
 
       {/* Витрина на чистом фоне: карточки — единственное, на что смотрят, без фото-подложки */}

@@ -130,7 +130,7 @@ export function LightField({ intensity = 1 }: { intensity?: number }) {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0"
-        style={{ background: 'radial-gradient(ellipse 78% 68% at 50% 45%, transparent 40%, rgba(0,0,0,.75) 100%)' }}
+        style={{ background: 'radial-gradient(ellipse 78% 68% at 50% 45%, transparent 40%, rgba(8,11,10,.72) 100%)' }}
       />
     </>
   )

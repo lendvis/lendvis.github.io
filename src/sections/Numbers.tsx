@@ -29,7 +29,7 @@ export function Numbers() {
         >
           <dt>
             <span
-              className="sheen block bg-clip-text font-serif text-[clamp(3.4rem,11vw,8rem)] leading-[0.86] font-light text-transparent italic tabular-nums transition-[filter] duration-700 group-hover:brightness-110"
+              className="sheen block bg-clip-text font-serif text-[clamp(3.4rem,11vw,8rem)] leading-[0.86] text-transparent tabular-nums transition-[filter] duration-700 group-hover:brightness-110"
               style={{
                 backgroundImage:
                   'linear-gradient(96deg, #ffffff 4%, #f0e3d2 28%, #ffffff 44%, #f0e3d2 62%, #d8b384 100%)',

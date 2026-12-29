@@ -16,7 +16,7 @@ export function Cases() {
             <p className="max-w-[70ch] text-body text-soft">{lang === "ru" ? c.text : c.textEn}</p>
             {/* Кейс без цифры результата — просто описание; цифра и есть повод поверить */}
             <div className="md:w-[150px] md:text-right">
-              <p className="font-serif text-[2.1rem] leading-none font-light text-fg italic tabular-nums">{c.metric}</p>
+              <p className="font-serif text-[2.1rem] leading-none text-fg tabular-nums">{c.metric}</p>
               <p className="mt-2 font-mono text-micro leading-relaxed text-faint uppercase">
                 {lang === 'ru' ? c.metricLabel : c.metricLabelEn}
               </p>

@@ -39,7 +39,7 @@ export function Principles() {
     <div className="grid gap-x-10 gap-y-10 md:grid-cols-3">
       {t.about.principles.items.map((p, i) => (
         <Reveal key={p.name} delay={i * 0.07}>
-          <h3 className="font-serif text-[22px] leading-snug font-light italic">{p.name}</h3>
+          <h3 className="font-serif text-[22px] leading-snug">{p.name}</h3>
           <p className="mt-4 text-[13.5px] leading-[1.6] text-soft">{p.text}</p>
         </Reveal>
       ))}

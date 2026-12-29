@@ -1,3 +1,5 @@
+import { sites } from './sites'
+
 const base = import.meta.env.BASE_URL
 
 export type Project = {
@@ -195,8 +197,8 @@ export const metrics: Metric[] = [
     subEn: 'Next.js and FastAPI, three messenger bots, a twenty-section admin panel',
   },
   {
-    value: String(projects.length),
-    valueEn: String(projects.length),
+    value: String(projects.length + sites.length),
+    valueEn: String(projects.length + sites.length),
     label: 'Проектов, которые можно открыть и потрогать прямо сейчас',
     labelEn: 'Projects you can open and poke at right now',
     sub: 'Открытый код, живые демо, запуск одной командой',

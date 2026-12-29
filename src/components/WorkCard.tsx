@@ -101,8 +101,8 @@ export function WorkCard({
     if (project.phone) {
       return (
         <motion.article
-          initial={still ? false : { opacity: 0, y: 26 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={still ? false : { clipPath: 'inset(16% 9% 16% 9%)' }}
+          whileInView={{ clipPath: 'inset(-12% -12% -12% -12%)' }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.9, ease: EASE }}
           className="group relative"
@@ -129,8 +129,8 @@ export function WorkCard({
     // Веб-проект: корпус ноутбука
     return (
       <motion.article
-        initial={still ? false : { opacity: 0, y: 26 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={still ? false : { clipPath: 'inset(16% 9% 16% 9%)' }}
+        whileInView={{ clipPath: 'inset(-12% -12% -12% -12%)' }}
         viewport={{ once: true, margin: '-80px' }}
         transition={{ duration: 0.9, ease: EASE }}
         className="group relative"
@@ -165,8 +165,8 @@ export function WorkCard({
   return (
     <motion.article
       id={slug}
-      initial={still ? false : { opacity: 0, y: 26 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={still ? false : { clipPath: 'inset(16% 9% 16% 9%)' }}
+      whileInView={{ clipPath: 'inset(-12% -12% -12% -12%)' }}
       viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.9, ease: EASE }}
       className="group relative"

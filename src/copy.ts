@@ -30,6 +30,11 @@ export const copy = {
         lead: 'А не задачу под стек. Десять направлений, и в каждом за спиной боевые проекты, а не учебные.',
         more: 'Все направления',
       },
+      sites: {
+        title: 'Сайты, которые',
+        titleAccent: 'оживают',
+        lead: 'Прокрутка здесь управляет сценой. Это наши концепты с вымышленными брендами: откройте и покрутите.',
+      },
       work: {
         eyebrow: 'Витрина',
         title: 'Код можно',
@@ -217,7 +222,7 @@ export const copy = {
     work: {
       title: 'Проекты, которые можно',
       titleAccent: 'открыть',
-      lead: 'Репозитории публичные: у части проектов есть живое демо, остальные разворачиваются локально. Коммерческие проекты под NDA показываем задачами и результатами.',
+      lead: 'Сначала три 3D-сайта, дальше сервисы и приложения. Их репозитории публичные: у части проектов есть живое демо, остальные разворачиваются локально. Коммерческие проекты под NDA показываем задачами и результатами.',
       filters: {
         all: 'Все',
         web: 'Веб',
@@ -330,6 +335,11 @@ export const copy = {
         titleAccent: 'problem',
         lead: 'Not the other way round. Ten directions, each with production work behind it rather than tutorials.',
         more: 'All directions',
+      },
+      sites: {
+        title: 'Sites that come',
+        titleAccent: 'alive',
+        lead: 'Here scrolling drives the scene. These are our own concepts with fictional brands: open one and play with it.',
       },
       work: {
         eyebrow: 'Open code',
@@ -518,7 +528,7 @@ export const copy = {
     work: {
       title: 'Projects you can',
       titleAccent: 'open',
-      lead: 'The repositories are public: some projects come with a live demo, the rest run locally in one command. Commercial work under NDA is told as problems and outcomes.',
+      lead: 'Three 3D sites first, then services and apps. Those repositories are public: some projects come with a live demo, the rest run locally in one command. Commercial work under NDA is told as problems and outcomes.',
       filters: {
         all: 'All',
         web: 'Web',

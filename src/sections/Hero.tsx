@@ -81,7 +81,7 @@ export function Hero() {
           <FocusIn text={h.titleBefore} />{' '}
           {/* Это слово — крупнейший элемент первого экрана: чем позже оно сядет, тем хуже LCP */}
           <motion.span
-            className="font-serif text-[1.08em] font-light italic tracking-normal"
+            className="text-sand"
             initial={still ? false : { opacity: 0, filter: 'blur(16px)' }}
             animate={{ opacity: 1, filter: 'blur(0px)' }}
             transition={{ duration: 1.0, delay: 0.42, ease: EASE }}

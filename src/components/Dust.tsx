@@ -21,6 +21,7 @@ export function Dust({ density = 1 }: { density?: number }) {
     let h = 0
     let raf = 0
     let motes: Mote[] = []
+    const mouse = { x: -999, y: -999 }
 
     const seed = () => {
       const count = Math.round(Math.min(90, (w * h) / 16000) * density)
@@ -52,6 +53,15 @@ export function Dust({ density = 1 }: { density?: number }) {
       for (const m of motes) {
         m.x += m.vx
         m.y += m.vy
+        // Рядом с курсором пыль расступается, как от движения руки в луче
+        const dx = m.x - mouse.x
+        const dy = m.y - mouse.y
+        const d = Math.hypot(dx, dy)
+        if (d < 130 && d > 0.01) {
+          const push = (1 - d / 130) * 2.4
+          m.x += (dx / d) * push
+          m.y += (dy / d) * push
+        }
         if (m.y < -8) {
           m.y = h + 8
           m.x = Math.random() * w
@@ -80,6 +90,14 @@ export function Dust({ density = 1 }: { density?: number }) {
     })
     io.observe(host)
 
+    const onMove = (e: MouseEvent) => {
+      const r = canvas.getBoundingClientRect()
+      mouse.x = e.clientX - r.left
+      mouse.y = e.clientY - r.top
+    }
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches)
+      window.addEventListener('mousemove', onMove, { passive: true })
+
     resize()
     raf = requestAnimationFrame(draw)
     window.addEventListener('resize', resize, { passive: true })
@@ -87,6 +105,7 @@ export function Dust({ density = 1 }: { density?: number }) {
       io.disconnect()
       cancelAnimationFrame(raf)
       window.removeEventListener('resize', resize)
+      window.removeEventListener('mousemove', onMove)
     }
   }, [density])
 

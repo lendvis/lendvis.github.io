@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
-import { EASE } from '../lib/motion'
+import { EASE, EASE_RISE } from '../lib/motion'
 import { useLang } from '../lib/i18n'
 
 export function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
@@ -14,6 +14,35 @@ export function Reveal({ children, delay = 0 }: { children: React.ReactNode; del
     >
       {children}
     </motion.div>
+  )
+}
+
+/** Заголовок поднимается из-под маски по словам: фирменный вход сайта, больше нигде не дублируется. */
+function Rise({ text, className = '', delay = 0 }: { text: string; className?: string; delay?: number }) {
+  const still = useReducedMotion()
+  return (
+    <>
+      {text.split(' ').map((w, i) => (
+        // Поля у маски: без них она срезает хвосты «р», «у», «щ» и точки над «ё»
+        // Видимость ловит сама маска: слово под ней срезано целиком, и наблюдатель его не увидел бы никогда
+        <motion.span
+          key={i}
+          className="-my-[0.18em] inline-block overflow-hidden py-[0.18em] align-bottom"
+          initial={still ? false : 'down'}
+          whileInView="up"
+          viewport={{ once: true }}
+        >
+          <motion.span
+            className={`inline-block ${className}`}
+            variants={{ down: { y: '125%' }, up: { y: 0 } }}
+            transition={{ duration: 0.95, delay: delay + i * 0.07, ease: EASE_RISE }}
+          >
+            {w}
+          </motion.span>
+          {'\u00a0'}
+        </motion.span>
+      ))}
+    </>
   )
 }
 
@@ -35,16 +64,14 @@ export function SectionHead({
   const H = level === 1 ? 'h1' : 'h2'
   return (
     <header className={center ? 'mb-12 text-center' : 'mb-10'}>
-      <Reveal delay={0.06}>
         <H
           className={`max-w-[20ch] text-[clamp(1.7rem,4vw,2.9rem)] leading-[1.1] font-extralight tracking-[-0.03em] ${
             center ? 'mx-auto' : ''
           }`}
         >
-          {title}
-          {accent && <span className="font-serif text-[1.08em] font-light italic tracking-normal">&nbsp;{accent}</span>}
+          <Rise text={title} />
+          {accent && <Rise text={accent} className="text-sand" delay={title.split(' ').length * 0.07} />}
         </H>
-      </Reveal>
       {lead && (
         <Reveal delay={0.12}>
           <p className={`mt-6 max-w-[58ch] text-lead text-soft ${center ? 'mx-auto' : ''}`}>{lead}</p>
@@ -72,7 +99,7 @@ export function FinalCall() {
         <Reveal>
           <h2 className="mx-auto max-w-[20ch] text-[clamp(1.9rem,4.4vw,3.2rem)] leading-[1.1] font-extralight tracking-[-0.03em]">
             {t.home.final.title}
-            <span className="font-serif text-[1.08em] font-light italic tracking-normal">&nbsp;{t.home.final.titleAccent}</span>
+            <span className="text-sand">&nbsp;{t.home.final.titleAccent}</span>
           </h2>
         </Reveal>
         <Reveal delay={0.08}>

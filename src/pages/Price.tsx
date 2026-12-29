@@ -176,7 +176,7 @@ export default function Price() {
         <Reveal>
           <h2 className="text-[clamp(1.4rem,3vw,2rem)] font-extralight tracking-[-0.03em]">
             {ru ? 'Как считаем' : 'How we'}
-            <span className="font-serif text-[1.08em] font-light italic tracking-normal">
+            <span className="text-sand">
               &nbsp;{ru ? 'честно' : 'count'}
             </span>
           </h2>
